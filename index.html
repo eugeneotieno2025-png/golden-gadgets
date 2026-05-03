@@ -1,0 +1,800 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Golden Gadgets | Premium Smartphones – Nairobi CBD</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,300&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --gold: #C9A84C;
+      --gold-light: #E8C97A;
+      --gold-dim: #8A6F2E;
+      --black: #050505;
+      --charcoal: #111111;
+      --charcoal-mid: #1A1A1A;
+      --charcoal-light: #262626;
+      --text: #E8E0D0;
+      --text-muted: #8A8070;
+      --radius: 4px;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--black);
+      color: var(--text);
+      font-family: 'DM Sans', sans-serif;
+      font-weight: 300;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    /* ── SCROLLBAR ── */
+    ::-webkit-scrollbar { width: 4px; }
+    ::-webkit-scrollbar-track { background: var(--black); }
+    ::-webkit-scrollbar-thumb { background: var(--gold-dim); border-radius: 2px; }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 1.2rem 2rem;
+      background: rgba(5,5,5,0.85);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(201,168,76,0.15);
+      transition: background 0.3s;
+    }
+    .nav-logo {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.5rem; font-weight: 700;
+      color: var(--gold);
+      letter-spacing: 0.04em;
+      text-decoration: none;
+    }
+    .nav-logo span { color: var(--text); font-weight: 300; }
+    .nav-links { display: flex; gap: 2rem; list-style: none; }
+    .nav-links a {
+      color: var(--text-muted); text-decoration: none;
+      font-size: 0.82rem; letter-spacing: 0.12em; text-transform: uppercase;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--gold); }
+    .nav-cta {
+      background: var(--gold); color: var(--black);
+      padding: 0.5rem 1.3rem; border-radius: var(--radius);
+      font-size: 0.8rem; font-weight: 600; letter-spacing: 0.08em;
+      text-transform: uppercase; text-decoration: none;
+      transition: background 0.2s, transform 0.2s;
+    }
+    .nav-cta:hover { background: var(--gold-light); transform: translateY(-1px); }
+
+    /* hamburger */
+    .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; padding: 4px; }
+    .hamburger span { width: 24px; height: 2px; background: var(--gold); border-radius: 2px; transition: all 0.3s; }
+    .mobile-menu {
+      display: none; position: fixed; top: 0; left: 0; right: 0; bottom: 0;
+      background: rgba(5,5,5,0.97); z-index: 99;
+      flex-direction: column; align-items: center; justify-content: center; gap: 2.5rem;
+    }
+    .mobile-menu.open { display: flex; }
+    .mobile-menu a {
+      color: var(--text); text-decoration: none;
+      font-family: 'Cormorant Garamond', serif; font-size: 2rem;
+      font-weight: 300; letter-spacing: 0.06em;
+      transition: color 0.2s;
+    }
+    .mobile-menu a:hover { color: var(--gold); }
+    .mobile-close {
+      position: absolute; top: 1.5rem; right: 2rem;
+      font-size: 1.8rem; color: var(--gold); cursor: pointer; background: none; border: none;
+    }
+
+    @media (max-width: 768px) {
+      .nav-links, .nav-cta { display: none; }
+      .hamburger { display: flex; }
+    }
+
+    /* ── HERO ── */
+    .hero {
+      position: relative; min-height: 100vh;
+      display: flex; align-items: center; justify-content: center;
+      overflow: hidden;
+      padding-top: 80px;
+    }
+    .hero-bg {
+      position: absolute; inset: 0;
+      background-image: url('https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?w=1600&q=80');
+      background-size: cover; background-position: center;
+      filter: brightness(0.22) saturate(0.6);
+    }
+    .hero-overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(135deg, rgba(5,5,5,0.6) 0%, rgba(201,168,76,0.06) 50%, rgba(5,5,5,0.85) 100%);
+    }
+    .hero-grain {
+      position: absolute; inset: 0; opacity: 0.03;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+    }
+    .hero-content {
+      position: relative; z-index: 2;
+      text-align: center; padding: 2rem;
+      max-width: 800px;
+    }
+    .hero-badge {
+      display: inline-block;
+      border: 1px solid var(--gold-dim);
+      color: var(--gold);
+      font-size: 0.72rem; letter-spacing: 0.2em; text-transform: uppercase;
+      padding: 0.4rem 1.2rem; border-radius: 50px;
+      margin-bottom: 1.8rem;
+      animation: fadeDown 0.8s ease both;
+    }
+    .hero h1 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(3rem, 8vw, 6.5rem);
+      font-weight: 300; line-height: 1.08;
+      letter-spacing: -0.01em;
+      animation: fadeDown 0.9s 0.15s ease both;
+    }
+    .hero h1 em { font-style: italic; color: var(--gold); }
+    .hero-sub {
+      margin-top: 1.2rem; color: var(--text-muted);
+      font-size: 1rem; font-weight: 300;
+      max-width: 480px; margin-left: auto; margin-right: auto;
+      animation: fadeDown 1s 0.3s ease both;
+    }
+    .hero-actions {
+      margin-top: 2.5rem; display: flex; gap: 1rem;
+      justify-content: center; flex-wrap: wrap;
+      animation: fadeDown 1s 0.45s ease both;
+    }
+    .btn-gold {
+      background: var(--gold); color: var(--black);
+      padding: 0.9rem 2.2rem; border-radius: var(--radius);
+      font-weight: 600; font-size: 0.9rem; letter-spacing: 0.08em;
+      text-transform: uppercase; text-decoration: none;
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      transition: background 0.2s, transform 0.2s, box-shadow 0.2s;
+      box-shadow: 0 0 30px rgba(201,168,76,0.25);
+    }
+    .btn-gold:hover { background: var(--gold-light); transform: translateY(-2px); box-shadow: 0 0 50px rgba(201,168,76,0.4); }
+    .btn-ghost {
+      border: 1px solid rgba(201,168,76,0.4); color: var(--gold);
+      padding: 0.9rem 2.2rem; border-radius: var(--radius);
+      font-size: 0.9rem; letter-spacing: 0.08em; text-transform: uppercase;
+      text-decoration: none; transition: border-color 0.2s, background 0.2s, transform 0.2s;
+    }
+    .btn-ghost:hover { border-color: var(--gold); background: rgba(201,168,76,0.06); transform: translateY(-2px); }
+
+    .hero-scroll {
+      position: absolute; bottom: 2rem; left: 50%; transform: translateX(-50%);
+      z-index: 2; display: flex; flex-direction: column; align-items: center; gap: 0.4rem;
+      color: var(--text-muted); font-size: 0.7rem; letter-spacing: 0.2em; text-transform: uppercase;
+      animation: fadeDown 1s 0.8s ease both;
+    }
+    .hero-scroll-line {
+      width: 1px; height: 40px; background: linear-gradient(to bottom, var(--gold-dim), transparent);
+      animation: scrollPulse 2s infinite;
+    }
+
+    /* ── BRAND STRIP ── */
+    .brand-strip {
+      background: var(--charcoal-mid);
+      border-top: 1px solid rgba(201,168,76,0.1);
+      border-bottom: 1px solid rgba(201,168,76,0.1);
+      padding: 1.4rem 2rem;
+      overflow: hidden;
+    }
+    .brand-strip-inner {
+      display: flex; align-items: center; justify-content: center;
+      gap: 3rem; flex-wrap: wrap;
+    }
+    .brand-item {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.1rem; font-weight: 400; letter-spacing: 0.15em;
+      color: var(--text-muted); text-transform: uppercase;
+      transition: color 0.2s;
+    }
+    .brand-item:hover { color: var(--gold); }
+    .brand-dot { color: var(--gold-dim); font-size: 0.5rem; }
+
+    /* ── SECTION SHARED ── */
+    section { padding: 6rem 2rem; }
+    .section-label {
+      font-size: 0.72rem; letter-spacing: 0.25em; text-transform: uppercase;
+      color: var(--gold); margin-bottom: 1rem;
+    }
+    .section-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2rem, 5vw, 3.5rem);
+      font-weight: 300; line-height: 1.15;
+    }
+    .section-title em { font-style: italic; color: var(--gold); }
+    .section-divider {
+      width: 50px; height: 1px;
+      background: linear-gradient(to right, var(--gold), transparent);
+      margin: 1.5rem 0;
+    }
+
+    /* ── FEATURES ── */
+    .features { background: var(--charcoal); }
+    .features-grid {
+      max-width: 1100px; margin: 3rem auto 0;
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 2px;
+    }
+    .feature-card {
+      background: var(--charcoal-mid);
+      padding: 3rem 2.5rem;
+      position: relative; overflow: hidden;
+      transition: background 0.3s;
+    }
+    .feature-card::before {
+      content: ''; position: absolute;
+      top: 0; left: 0; right: 0; height: 2px;
+      background: linear-gradient(to right, var(--gold), transparent);
+      transform: scaleX(0); transform-origin: left;
+      transition: transform 0.4s;
+    }
+    .feature-card:hover { background: var(--charcoal-light); }
+    .feature-card:hover::before { transform: scaleX(1); }
+    .feature-icon {
+      width: 52px; height: 52px; border-radius: 50%;
+      border: 1px solid var(--gold-dim);
+      display: flex; align-items: center; justify-content: center;
+      margin-bottom: 1.8rem;
+      color: var(--gold); font-size: 1.4rem;
+    }
+    .feature-card h3 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.5rem; font-weight: 400; margin-bottom: 0.8rem;
+      color: var(--text);
+    }
+    .feature-card p { color: var(--text-muted); font-size: 0.92rem; line-height: 1.7; }
+
+    /* ── PRODUCTS ── */
+    .products { background: var(--black); }
+    .products-grid {
+      max-width: 1100px; margin: 3rem auto 0;
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1.5rem;
+    }
+    .product-card {
+      background: var(--charcoal-mid);
+      border: 1px solid rgba(201,168,76,0.08);
+      border-radius: 8px; overflow: hidden;
+      transition: transform 0.3s, border-color 0.3s, box-shadow 0.3s;
+      position: relative;
+    }
+    .product-card:hover {
+      transform: translateY(-6px);
+      border-color: rgba(201,168,76,0.3);
+      box-shadow: 0 20px 60px rgba(0,0,0,0.5), 0 0 30px rgba(201,168,76,0.05);
+    }
+    .product-badge {
+      position: absolute; top: 1rem; left: 1rem; z-index: 2;
+      background: var(--gold); color: var(--black);
+      font-size: 0.68rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase;
+      padding: 0.25rem 0.7rem; border-radius: 2px;
+    }
+    .product-img {
+      width: 100%; height: 260px; object-fit: cover;
+      display: block; transition: transform 0.5s;
+    }
+    .product-card:hover .product-img { transform: scale(1.03); }
+    .product-body { padding: 1.8rem; }
+    .product-brand {
+      font-size: 0.7rem; letter-spacing: 0.2em; text-transform: uppercase;
+      color: var(--gold-dim); margin-bottom: 0.4rem;
+    }
+    .product-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.5rem; font-weight: 400; color: var(--text);
+    }
+    .product-spec { font-size: 0.82rem; color: var(--text-muted); margin-top: 0.3rem; }
+    .product-price {
+      margin-top: 1.2rem;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2rem; font-weight: 300; color: var(--gold);
+    }
+    .product-price small { font-size: 0.9rem; font-family: 'DM Sans', sans-serif; font-weight: 300; color: var(--text-muted); }
+    .btn-wa {
+      display: flex; align-items: center; justify-content: center; gap: 0.6rem;
+      margin-top: 1.4rem; width: 100%;
+      background: rgba(37,211,102,0.1); border: 1px solid rgba(37,211,102,0.3);
+      color: #25D366; padding: 0.85rem;
+      border-radius: var(--radius); font-size: 0.85rem; font-weight: 500;
+      text-decoration: none; transition: background 0.2s, border-color 0.2s;
+    }
+    .btn-wa:hover { background: rgba(37,211,102,0.2); border-color: rgba(37,211,102,0.6); }
+    .btn-wa svg { width: 18px; height: 18px; }
+
+    /* ── WHY US ── */
+    .why { background: var(--charcoal); }
+    .why-inner {
+      max-width: 1100px; margin: 0 auto;
+      display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: center;
+    }
+    .why-img-wrap { position: relative; border-radius: 6px; overflow: hidden; }
+    .why-img { width: 100%; height: 520px; object-fit: cover; display: block; }
+    .why-img-accent {
+      position: absolute; bottom: -1.5rem; right: -1.5rem;
+      width: 160px; height: 160px; border: 1px solid var(--gold-dim);
+      border-radius: 4px; z-index: -1;
+    }
+    .why-stat-card {
+      position: absolute; bottom: 2rem; left: -2rem;
+      background: var(--black);
+      border: 1px solid rgba(201,168,76,0.2);
+      padding: 1.2rem 1.6rem; border-radius: 6px;
+      min-width: 160px;
+    }
+    .why-stat-num {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2.5rem; font-weight: 300; color: var(--gold); line-height: 1;
+    }
+    .why-stat-label { font-size: 0.78rem; color: var(--text-muted); margin-top: 0.3rem; }
+    .why-list { list-style: none; margin-top: 2rem; display: flex; flex-direction: column; gap: 1.2rem; }
+    .why-list li {
+      display: flex; align-items: flex-start; gap: 1rem;
+      padding-bottom: 1.2rem; border-bottom: 1px solid rgba(255,255,255,0.05);
+    }
+    .why-list li:last-child { border-bottom: none; }
+    .why-check {
+      flex-shrink: 0; width: 20px; height: 20px;
+      border: 1px solid var(--gold-dim); border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      margin-top: 2px;
+    }
+    .why-check svg { width: 10px; height: 10px; color: var(--gold); }
+    .why-list-text strong { display: block; font-size: 0.95rem; font-weight: 500; margin-bottom: 0.15rem; }
+    .why-list-text span { font-size: 0.85rem; color: var(--text-muted); }
+
+    @media (max-width: 768px) {
+      .why-inner { grid-template-columns: 1fr; gap: 3rem; }
+      .why-img-wrap { display: none; }
+    }
+
+    /* ── TESTIMONIAL ── */
+    .testimonial {
+      background: var(--black);
+      text-align: center; padding: 5rem 2rem;
+    }
+    .testimonial blockquote {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(1.4rem, 3vw, 2.2rem);
+      font-weight: 300; font-style: italic;
+      max-width: 700px; margin: 0 auto;
+      color: var(--text); line-height: 1.5;
+    }
+    .testimonial cite {
+      display: block; margin-top: 1.5rem;
+      font-size: 0.8rem; letter-spacing: 0.15em; text-transform: uppercase;
+      color: var(--gold); font-style: normal;
+    }
+
+    /* ── LOCATION ── */
+    .location { background: var(--charcoal); }
+    .location-inner {
+      max-width: 1100px; margin: 0 auto;
+      display: grid; grid-template-columns: 1fr 1.4fr; gap: 4rem; align-items: start;
+    }
+    .location-info { padding-top: 3rem; }
+    .contact-item {
+      display: flex; gap: 1rem; align-items: flex-start;
+      margin-bottom: 1.8rem;
+    }
+    .contact-icon {
+      flex-shrink: 0; width: 40px; height: 40px;
+      border: 1px solid var(--gold-dim); border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      color: var(--gold); font-size: 0.9rem;
+    }
+    .contact-label { font-size: 0.72rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--gold-dim); margin-bottom: 0.2rem; }
+    .contact-value { font-size: 0.95rem; color: var(--text); }
+    .map-wrap {
+      border-radius: 6px; overflow: hidden;
+      border: 1px solid rgba(201,168,76,0.12);
+      height: 360px;
+    }
+    .map-wrap iframe { width: 100%; height: 100%; border: 0; display: block; filter: invert(0.9) hue-rotate(180deg) saturate(0.4) brightness(0.85); }
+
+    @media (max-width: 768px) {
+      .location-inner { grid-template-columns: 1fr; }
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--charcoal-mid);
+      border-top: 1px solid rgba(201,168,76,0.12);
+      padding: 3rem 2rem;
+      text-align: center;
+    }
+    .footer-logo {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.8rem; font-weight: 700;
+      color: var(--gold); letter-spacing: 0.05em;
+    }
+    .footer-logo span { color: var(--text-muted); font-weight: 300; }
+    .footer-address {
+      margin-top: 0.8rem; font-size: 0.85rem; color: var(--text-muted);
+    }
+    .footer-links {
+      display: flex; gap: 2rem; justify-content: center; flex-wrap: wrap;
+      margin-top: 2rem; list-style: none;
+    }
+    .footer-links a {
+      font-size: 0.78rem; letter-spacing: 0.12em; text-transform: uppercase;
+      color: var(--text-muted); text-decoration: none; transition: color 0.2s;
+    }
+    .footer-links a:hover { color: var(--gold); }
+    .footer-copy {
+      margin-top: 2.5rem; padding-top: 2rem;
+      border-top: 1px solid rgba(255,255,255,0.05);
+      font-size: 0.78rem; color: var(--text-muted);
+    }
+    .footer-copy a { color: var(--gold-dim); text-decoration: none; }
+    .footer-copy a:hover { color: var(--gold); }
+
+    /* ── FLOATING WHATSAPP ── */
+    .wa-float {
+      position: fixed; bottom: 2rem; right: 2rem; z-index: 200;
+      width: 58px; height: 58px; border-radius: 50%;
+      background: #25D366;
+      display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 4px 20px rgba(37,211,102,0.4);
+      text-decoration: none;
+      animation: waPulse 2.5s infinite;
+      transition: transform 0.2s;
+    }
+    .wa-float:hover { transform: scale(1.1); animation: none; }
+    .wa-float svg { width: 30px; height: 30px; fill: white; }
+
+    /* ── ANIMATIONS ── */
+    @keyframes fadeDown {
+      from { opacity: 0; transform: translateY(-20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes scrollPulse {
+      0%, 100% { opacity: 0.4; } 50% { opacity: 1; }
+    }
+    @keyframes waPulse {
+      0%, 100% { box-shadow: 0 4px 20px rgba(37,211,102,0.4); }
+      50% { box-shadow: 0 4px 40px rgba(37,211,102,0.7); }
+    }
+
+    /* ── REVEAL ON SCROLL ── */
+    .reveal {
+      opacity: 0; transform: translateY(30px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+    .reveal-delay-1 { transition-delay: 0.1s; }
+    .reveal-delay-2 { transition-delay: 0.2s; }
+    .reveal-delay-3 { transition-delay: 0.3s; }
+  </style>
+</head>
+<body>
+
+<!-- ── NAV ── -->
+<nav>
+  <a href="#" class="nav-logo">Golden<span>Gadgets</span></a>
+  <ul class="nav-links">
+    <li><a href="#features">Why Us</a></li>
+    <li><a href="#products">Phones</a></li>
+    <li><a href="#location">Find Us</a></li>
+  </ul>
+  <a href="https://wa.me/254724850989" class="nav-cta" target="_blank">WhatsApp Us</a>
+  <div class="hamburger" id="hamburger" onclick="toggleMenu()">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<!-- ── MOBILE MENU ── -->
+<div class="mobile-menu" id="mobileMenu">
+  <button class="mobile-close" onclick="toggleMenu()">✕</button>
+  <a href="#features" onclick="toggleMenu()">Why Us</a>
+  <a href="#products" onclick="toggleMenu()">Phones</a>
+  <a href="#location" onclick="toggleMenu()">Find Us</a>
+  <a href="https://wa.me/254724850989" target="_blank" style="color: #25D366;">WhatsApp Us</a>
+</div>
+
+<!-- ── HERO ── -->
+<section class="hero" id="home">
+  <div class="hero-bg"></div>
+  <div class="hero-overlay"></div>
+  <div class="hero-grain"></div>
+  <div class="hero-content">
+    <div class="hero-badge">Nairobi's Premium Tech Destination</div>
+    <h1>Your Gateway to<br /><em>Premium Tech</em></h1>
+    <p class="hero-sub">Authentic global brands. Flexible payment plans. Delivered to your door across Nairobi.</p>
+    <div class="hero-actions">
+      <a href="#products" class="btn-gold">
+        Shop Now
+        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+      </a>
+      <a href="#location" class="btn-ghost">Find Our Store</a>
+    </div>
+  </div>
+  <div class="hero-scroll">
+    <div class="hero-scroll-line"></div>
+    scroll
+  </div>
+</section>
+
+<!-- ── BRAND STRIP ── -->
+<div class="brand-strip">
+  <div class="brand-strip-inner">
+    <span class="brand-item">Apple</span>
+    <span class="brand-dot">●</span>
+    <span class="brand-item">Samsung</span>
+    <span class="brand-dot">●</span>
+    <span class="brand-item">Xiaomi</span>
+    <span class="brand-dot">●</span>
+    <span class="brand-item">Oppo</span>
+    <span class="brand-dot">●</span>
+    <span class="brand-item">Tecno</span>
+    <span class="brand-dot">●</span>
+    <span class="brand-item">Infinix</span>
+  </div>
+</div>
+
+<!-- ── FEATURES ── -->
+<section class="features" id="features">
+  <div style="max-width:1100px;margin:0 auto;">
+    <p class="section-label reveal">What We Offer</p>
+    <h2 class="section-title reveal reveal-delay-1">Three Reasons to<br /><em>Choose Golden Gadgets</em></h2>
+    <div class="section-divider reveal reveal-delay-2"></div>
+  </div>
+  <div class="features-grid">
+    <div class="feature-card reveal">
+      <div class="feature-icon">
+        <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 18.75a60.07 60.07 0 0115.797 2.101c.727.198 1.453-.342 1.453-1.096V18.75M3.75 4.5v.75A.75.75 0 013 6h-.75m0 0v-.375c0-.621.504-1.125 1.125-1.125H20.25M2.25 6v9m18-10.5v.75c0 .414.336.75.75.75h.75m-1.5-1.5h.375c.621 0 1.125.504 1.125 1.125v9.75c0 .621-.504 1.125-1.125 1.125h-.375m1.5-1.5H21a.75.75 0 00-.75.75v.75m0 0H3.75m0 0h-.375a1.125 1.125 0 01-1.125-1.125V15m1.5 1.5v-.75A.75.75 0 003 15h-.75"/></svg>
+      </div>
+      <h3>Cash & Pole Pole Plans</h3>
+      <p>Pay upfront or spread the cost over time with our flexible instalment options — no hidden fees, no stress. Premium tech is now within reach for every budget in Nairobi.</p>
+    </div>
+    <div class="feature-card reveal reveal-delay-1">
+      <div class="feature-icon">
+        <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12c0 1.268-.63 2.39-1.593 3.068a3.745 3.745 0 01-1.043 3.296 3.745 3.745 0 01-3.296 1.043A3.745 3.745 0 0112 21c-1.268 0-2.39-.63-3.068-1.593a3.746 3.746 0 01-3.296-1.043 3.745 3.745 0 01-1.043-3.296A3.745 3.745 0 013 12c0-1.268.63-2.39 1.593-3.068a3.745 3.745 0 011.043-3.296 3.746 3.746 0 013.296-1.043A3.746 3.746 0 0112 3c1.268 0 2.39.63 3.068 1.593a3.746 3.746 0 013.296 1.043 3.746 3.746 0 011.043 3.296A3.745 3.745 0 0121 12z"/></svg>
+      </div>
+      <h3>Authentic Global Brands</h3>
+      <p>Every device we stock is 100% genuine — Apple, Samsung, Oppo, Xiaomi, and more. No counterfeits, no grey-market imports. Just quality you can trust, backed by a warranty.</p>
+    </div>
+    <div class="feature-card reveal reveal-delay-2">
+      <div class="feature-icon">
+        <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M8.25 18.75a1.5 1.5 0 01-3 0m3 0a1.5 1.5 0 00-3 0m3 0h6m-9 0H3.375a1.125 1.125 0 01-1.125-1.125V14.25m17.25 4.5a1.5 1.5 0 01-3 0m3 0a1.5 1.5 0 00-3 0m3 0h1.125c.621 0 1.129-.504 1.09-1.124a17.902 17.902 0 00-3.213-9.193 2.056 2.056 0 00-1.58-.86H14.25M16.5 18.75h-2.25m0-11.177v-.958c0-.568-.422-1.048-.987-1.106a48.554 48.554 0 00-10.026 0 1.106 1.106 0 00-.987 1.106v7.635m12-6.677v6.677m0 4.5v-4.5m0 0h-12"/></svg>
+      </div>
+      <h3>Nairobi‑wide Delivery</h3>
+      <p>Order from Westlands to Kasarani, Karen to Eastleigh — we deliver same-day or next-day across Nairobi. Your new phone comes to you, safely packed and on time.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ── PRODUCTS ── -->
+<section class="products" id="products">
+  <div style="max-width:1100px;margin:0 auto;">
+    <p class="section-label reveal">Featured Devices</p>
+    <h2 class="section-title reveal reveal-delay-1">Flagship Phones,<br /><em>Nairobi Prices</em></h2>
+    <div class="section-divider reveal reveal-delay-2"></div>
+  </div>
+  <div class="products-grid">
+
+    <!-- Redmi Note 15 -->
+    <div class="product-card reveal">
+      <span class="product-badge">Hot Deal</span>
+      <img
+        class="product-img"
+        src="https://images.unsplash.com/photo-1598327105666-5b89351aff97?w=600&q=80"
+        alt="Redmi Note 15 smartphone"
+        loading="lazy"
+      />
+      <div class="product-body">
+        <p class="product-brand">Xiaomi</p>
+        <h3 class="product-name">Redmi Note 15</h3>
+        <p class="product-spec">6.67" AMOLED · 108MP · 5000mAh</p>
+        <div class="product-price">KSh 28,999 <small>/ from</small></div>
+        <a href="https://wa.me/254724850989?text=Hi%20Golden%20Gadgets!%20I'm%20interested%20in%20the%20Redmi%20Note%2015.%20Please%20share%20more%20details." class="btn-wa" target="_blank">
+          <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.123.554 4.115 1.524 5.845L0 24l6.326-1.499A11.945 11.945 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.818a9.8 9.8 0 01-5.007-1.374l-.36-.214-3.733.884.93-3.647-.234-.374A9.76 9.76 0 012.182 12C2.182 6.578 6.578 2.182 12 2.182c5.422 0 9.818 4.396 9.818 9.818 0 5.422-4.396 9.818-9.818 9.818z"/></svg>
+          Inquire on WhatsApp
+        </a>
+      </div>
+    </div>
+
+    <!-- iPhone 15 Pro -->
+    <div class="product-card reveal reveal-delay-1">
+      <span class="product-badge">Best Seller</span>
+      <img
+        class="product-img"
+        src="https://images.unsplash.com/photo-1695048133142-1a20484d2569?w=600&q=80"
+        alt="iPhone 15 Pro smartphone"
+        loading="lazy"
+      />
+      <div class="product-body">
+        <p class="product-brand">Apple</p>
+        <h3 class="product-name">iPhone 15 Pro</h3>
+        <p class="product-spec">6.1" Super Retina XDR · A17 Pro · 48MP</p>
+        <div class="product-price">KSh 149,999 <small>/ from</small></div>
+        <a href="https://wa.me/254724850989?text=Hi%20Golden%20Gadgets!%20I'm%20interested%20in%20the%20iPhone%2015%20Pro.%20Please%20share%20more%20details." class="btn-wa" target="_blank">
+          <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.123.554 4.115 1.524 5.845L0 24l6.326-1.499A11.945 11.945 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.818a9.8 9.8 0 01-5.007-1.374l-.36-.214-3.733.884.93-3.647-.234-.374A9.76 9.76 0 012.182 12C2.182 6.578 6.578 2.182 12 2.182c5.422 0 9.818 4.396 9.818 9.818 0 5.422-4.396 9.818-9.818 9.818z"/></svg>
+          Inquire on WhatsApp
+        </a>
+      </div>
+    </div>
+
+    <!-- Samsung S24 -->
+    <div class="product-card reveal reveal-delay-2">
+      <span class="product-badge">New Arrival</span>
+      <img
+        class="product-img"
+        src="https://images.unsplash.com/photo-1610945415295-d9bbf067e59c?w=600&q=80"
+        alt="Samsung Galaxy S24 smartphone"
+        loading="lazy"
+      />
+      <div class="product-body">
+        <p class="product-brand">Samsung</p>
+        <h3 class="product-name">Galaxy S24</h3>
+        <p class="product-spec">6.2" Dynamic AMOLED · Exynos 2400 · 50MP</p>
+        <div class="product-price">KSh 99,999 <small>/ from</small></div>
+        <a href="https://wa.me/254724850989?text=Hi%20Golden%20Gadgets!%20I'm%20interested%20in%20the%20Samsung%20Galaxy%20S24.%20Please%20share%20more%20details." class="btn-wa" target="_blank">
+          <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.123.554 4.115 1.524 5.845L0 24l6.326-1.499A11.945 11.945 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.818a9.8 9.8 0 01-5.007-1.374l-.36-.214-3.733.884.93-3.647-.234-.374A9.76 9.76 0 012.182 12C2.182 6.578 6.578 2.182 12 2.182c5.422 0 9.818 4.396 9.818 9.818 0 5.422-4.396 9.818-9.818 9.818z"/></svg>
+          Inquire on WhatsApp
+        </a>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ── WHY US ── -->
+<section class="why" id="why">
+  <div class="why-inner">
+    <div class="why-img-wrap reveal">
+      <img class="why-img" src="https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=800&q=80" alt="Premium phone retail experience" />
+      <div class="why-img-accent"></div>
+      <div class="why-stat-card">
+        <div class="why-stat-num">500+</div>
+        <div class="why-stat-label">Happy customers served</div>
+      </div>
+    </div>
+    <div>
+      <p class="section-label reveal">Our Promise</p>
+      <h2 class="section-title reveal reveal-delay-1">Built on Trust,<br /><em>Driven by Quality</em></h2>
+      <div class="section-divider reveal reveal-delay-2"></div>
+      <ul class="why-list">
+        <li class="reveal">
+          <div class="why-check"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5"/></svg></div>
+          <div class="why-list-text">
+            <strong>Official Warranty on All Devices</strong>
+            <span>Every phone comes with a manufacturer-backed warranty — your investment is protected.</span>
+          </div>
+        </li>
+        <li class="reveal reveal-delay-1">
+          <div class="why-check"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5"/></svg></div>
+          <div class="why-list-text">
+            <strong>Expert In-Store Advice</strong>
+            <span>Not sure which phone fits you? Our team at Cargen House will guide you — no pressure, just facts.</span>
+          </div>
+        </li>
+        <li class="reveal reveal-delay-2">
+          <div class="why-check"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5"/></svg></div>
+          <div class="why-list-text">
+            <strong>M-Pesa & Card Accepted</strong>
+            <span>Pay the way that works for you — M-Pesa, cash, or card. Pole pole plans available on request.</span>
+          </div>
+        </li>
+        <li class="reveal reveal-delay-3">
+          <div class="why-check"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5"/></svg></div>
+          <div class="why-list-text">
+            <strong>Trade-in Accepted</strong>
+            <span>Upgrade your old phone against your new one. Bring it in, we'll value it on the spot.</span>
+          </div>
+        </li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ── TESTIMONIAL ── -->
+<section class="testimonial">
+  <blockquote class="reveal">
+    "Nilikuwa na wasiwasi, lakini Golden Gadgets walinitoa vizuri sana. Got my iPhone 15 Pro, real deal, pole pole plan. Highly recommend."
+  </blockquote>
+  <cite class="reveal reveal-delay-1">— Brian M., Westlands, Nairobi</cite>
+</section>
+
+<!-- ── LOCATION ── -->
+<section class="location" id="location">
+  <div style="max-width:1100px;margin:0 auto 3rem;">
+    <p class="section-label reveal">Visit Us</p>
+    <h2 class="section-title reveal reveal-delay-1">Find Us in<br /><em>Nairobi CBD</em></h2>
+    <div class="section-divider reveal reveal-delay-2"></div>
+  </div>
+  <div class="location-inner">
+    <div class="location-info reveal">
+      <div class="contact-item">
+        <div class="contact-icon">
+          <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1115 0z"/></svg>
+        </div>
+        <div>
+          <p class="contact-label">Address</p>
+          <p class="contact-value">Cargen House, Harambee Avenue<br />Nairobi CBD, Kenya</p>
+        </div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-icon">
+          <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 6.75c0 8.284 6.716 15 15 15h2.25a2.25 2.25 0 002.25-2.25v-1.372c0-.516-.351-.966-.852-1.091l-4.423-1.106c-.44-.11-.902.055-1.173.417l-.97 1.293c-.282.376-.769.542-1.21.38a12.035 12.035 0 01-7.143-7.143c-.162-.441.004-.928.38-1.21l1.293-.97c.363-.271.527-.734.417-1.173L6.963 3.102a1.125 1.125 0 00-1.091-.852H4.5A2.25 2.25 0 002.25 4.5v2.25z"/></svg>
+        </div>
+        <div>
+          <p class="contact-label">WhatsApp / Call</p>
+          <p class="contact-value"><a href="https://wa.me/254724850989" style="color:var(--gold);text-decoration:none;">+254 724 850 989</a></p>
+        </div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-icon">
+          <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6h4.5m4.5 0a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+        </div>
+        <div>
+          <p class="contact-label">Opening Hours</p>
+          <p class="contact-value">Mon – Sat: 8:00 AM – 7:00 PM<br />Sunday: 10:00 AM – 5:00 PM</p>
+        </div>
+      </div>
+    </div>
+    <div class="map-wrap reveal reveal-delay-1">
+      <iframe
+        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3988.8190!2d36.8219!3d-1.2833!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x182f10d62dc35d4b%3A0x4b52e7c9a8e8c3c0!2sCargen%20House%2C%20Harambee%20Ave%2C%20Nairobi!5e0!3m2!1sen!2ske!4v1700000000000!5m2!1sen!2ske"
+        allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+        title="Golden Gadgets location – Cargen House, Nairobi CBD"
+      ></iframe>
+    </div>
+  </div>
+</section>
+
+<!-- ── FOOTER ── -->
+<footer>
+  <div class="footer-logo">Golden<span>Gadgets</span></div>
+  <p class="footer-address">Cargen House, Harambee Avenue, Nairobi CBD &nbsp;·&nbsp; +254 724 850 989</p>
+  <ul class="footer-links">
+    <li><a href="#home">Home</a></li>
+    <li><a href="#features">Why Us</a></li>
+    <li><a href="#products">Phones</a></li>
+    <li><a href="#location">Find Us</a></li>
+    <li><a href="https://wa.me/254724850989" target="_blank">WhatsApp</a></li>
+  </ul>
+  <p class="footer-copy">
+    &copy; 2025 Golden Gadgets. All rights reserved. &nbsp;|&nbsp;
+    Website by <a href="https://wa.me/254782989677" target="_blank">Proof Creation</a>
+  </p>
+</footer>
+
+<!-- ── FLOATING WHATSAPP ── -->
+<a href="https://wa.me/254724850989?text=Hi%20Golden%20Gadgets!%20I%20saw%20your%20website%20and%20I'd%20like%20to%20inquire%20about%20your%20phones." class="wa-float" target="_blank" aria-label="Chat on WhatsApp">
+  <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.123.554 4.115 1.524 5.845L0 24l6.326-1.499A11.945 11.945 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.818a9.8 9.8 0 01-5.007-1.374l-.36-.214-3.733.884.93-3.647-.234-.374A9.76 9.76 0 012.182 12C2.182 6.578 6.578 2.182 12 2.182c5.422 0 9.818 4.396 9.818 9.818 0 5.422-4.396 9.818-9.818 9.818z"/></svg>
+</a>
+
+<script>
+  // Mobile menu
+  function toggleMenu() {
+    document.getElementById('mobileMenu').classList.toggle('open');
+  }
+
+  // Scroll reveal
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); observer.unobserve(e.target); } });
+  }, { threshold: 0.12 });
+  reveals.forEach(el => observer.observe(el));
+
+  // Nav background on scroll
+  window.addEventListener('scroll', () => {
+    const nav = document.querySelector('nav');
+    nav.style.background = window.scrollY > 60 ? 'rgba(5,5,5,0.97)' : 'rgba(5,5,5,0.85)';
+  });
+</script>
+</body>
+</html>
